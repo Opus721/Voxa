@@ -1108,6 +1108,12 @@ pub fn run(cli_args: CliArgs) {
                     .maximizable(true)
                     .visible(false);
 
+            // Start roomier on Windows, but keep the existing compact minimum.
+            #[cfg(target_os = "windows")]
+            {
+                win_builder = win_builder.inner_size(1000.0, 760.0).prevent_overflow().center();
+            }
+
             if let Some(data_dir) = portable::data_dir() {
                 win_builder = win_builder.data_directory(data_dir.join("webview"));
             }

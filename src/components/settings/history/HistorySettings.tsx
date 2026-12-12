@@ -116,11 +116,11 @@ const HeaderButton: React.FC<HeaderButtonProps> = ({
     onClick={onClick}
     variant="secondary"
     size="sm"
-    className="flex items-center gap-2"
+    className="flex h-auto! min-h-7 max-w-full items-center justify-center gap-2 py-1"
     title={label}
   >
-    <Icon className="w-4 h-4" />
-    <span>{label}</span>
+    <Icon className="w-4 h-4 shrink-0" />
+    <span className="min-w-0 wrap-anywhere">{label}</span>
   </Button>
 );
 
@@ -349,13 +349,13 @@ export const HistorySettings: React.FC = () => {
   return (
     <div className="max-w-3xl w-full mx-auto space-y-6">
       <div className="space-y-2">
-        <div className="px-4 flex items-center justify-between">
+        <div className="px-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div>
             <h2 className="text-xs font-medium text-ink-3 uppercase tracking-wide">
               {t("settings.history.title")}
             </h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <HeaderButton
               onClick={transcribeFile}
               label={t("settings.history.transcribeFile")}
